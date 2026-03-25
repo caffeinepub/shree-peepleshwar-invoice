@@ -1,0 +1,92 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Brand colors */
+    --brand-amber: 0.57 0.15 52;
+    --brand-maroon: 0.32 0.09 22;
+    --brand-teal: 0.48 0.1 190;
+    --brand-beige: 0.93 0.05 82;
+    --brand-page-bg: 0.96 0.01 220;
+
+    /* Semantic tokens */
+    --background: 0.96 0.01 220;
+    --foreground: 0.18 0.02 255;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 255;
+    --primary: 0.48 0.1 190;
+    --primary-foreground: 0.99 0 0;
+    --secondary: 0.94 0.01 0;
+    --secondary-foreground: 0.2 0.01 0;
+    --muted: 0.94 0.01 220;
+    --muted-foreground: 0.52 0.02 220;
+    --accent: 0.57 0.15 52;
+    --accent-foreground: 0.99 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.88 0.01 220;
+    --input: 0.88 0.01 220;
+    --ring: 0.48 0.1 190;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+}
+
+/* ── Print styles ── */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #invoice-printable,
+  #invoice-printable * {
+    visibility: visible !important;
+  }
+  #invoice-printable {
+    position: fixed;
+    inset: 0;
+    padding: 20mm 18mm;
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-table-header {
+    background-color: #f6e9cf !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-grand-total-row {
+    background-color: #eef3f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
